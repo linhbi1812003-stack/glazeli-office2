@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: glazeli-virtual-company
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -c "import os,shutil; [os.makedirs(d,exist_ok=True) for d in ['app/static/js','app/static/vendor','data']]; [shutil.move(f,p) for f,p in [('main.py','app/main.py'),('agents.py','app/agents.py'),('catalog.py','app/catalog.py'),('config.py','app/config.py'),('database.py','app/database.py'),('orchestrator.py','app/orchestrator.py'),('storage.py','app/storage.py'),('workflows.py','app/workflows.py'),('__init__.py','app/__init__.py'),('index.html','app/static/index.html'),('characters.html','app/static/characters.html'),('style.css','app/static/style.css'),('app.js','app/static/js/app.js'),('characters.js','app/static/js/characters.js'),('fx.js','app/static/js/fx.js'),('office.js','app/static/js/office.js'),('three.module.min.js','app/static/vendor/three.module.min.js')] if os.path.exists(f)]; [shutil.move(f,'data/'+f) for f in os.listdir('.') if f.endswith(('.json','.db'))]" && python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DEMO_MODE
+        value: "true"
+      - key: PYTHON_VERSION
+        value: "3.11.9"
